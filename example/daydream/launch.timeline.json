@@ -1,0 +1,26 @@
+{
+  "composition": "Launch",
+  "fps": 30,
+  "durationInFrames": 450,
+  "caption": "bright synth pop for a product launch, punchy kick, plucked synths, warm bass, confident and clean",
+  "ending": "button",
+  "sections": [
+    { "from": 0,   "to": 100, "energy": 2, "words": "title, plucks and pads, no drums yet", "parts": { "drums": "off" } },
+    { "from": 100, "to": 240, "energy": 3, "words": "steady groove under the voiceover", "parts": { "keys": "quiet" } },
+    { "from": 240, "to": 360, "energy": 4, "words": "full, driving, the number counts up" },
+    { "from": 360, "to": 450, "energy": 3, "words": "logo, resolve and stop" }
+  ],
+  "accents": [
+    { "frame": 15,  "sound": "a heavy cinematic impact" },
+    { "frame": 110, "sound": "a deep whoosh", "shape": "swell" },
+    { "frame": 130, "sound": "a soft UI click", "level": "soft" },
+    { "frame": 160, "sound": "a soft UI click", "level": "soft" },
+    { "frame": 190, "sound": "a soft UI click", "level": "soft" },
+    { "frame": 245, "sound": "a deep whoosh", "shape": "swell" },
+    { "frame": 250, "endFrame": 310, "sound": "a fast mechanical counter ticking", "level": "soft" },
+    { "frame": 360, "sound": "a heavy cinematic impact", "level": "loud" }
+  ],
+  "hits": [ { "frame": 360, "strength": "hard" } ],
+  "voice": [ [130, 250] ],
+  "out": "public/daydream/launch.wav"
+}

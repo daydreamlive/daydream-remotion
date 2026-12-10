@@ -1,0 +1,93 @@
+{
+  "duration": 15,
+  "cue": {
+    "caption": "bright synth pop for a product launch, punchy kick, plucked synths, warm bass, confident and clean",
+    "ending": "button",
+    "accents": [
+      {
+        "at": 0.5,
+        "sound": "a heavy cinematic impact"
+      },
+      {
+        "at": 3.667,
+        "sound": "a deep whoosh",
+        "shape": "swell"
+      },
+      {
+        "at": 4.333,
+        "sound": "a soft UI click",
+        "level": "soft"
+      },
+      {
+        "at": 5.333,
+        "sound": "a soft UI click",
+        "level": "soft"
+      },
+      {
+        "at": 6.333,
+        "sound": "a soft UI click",
+        "level": "soft"
+      },
+      {
+        "at": 8.167,
+        "sound": "a deep whoosh",
+        "shape": "swell"
+      },
+      {
+        "at": 8.333,
+        "sound": "a fast mechanical counter ticking",
+        "end": 10.333,
+        "level": "soft"
+      },
+      {
+        "at": 12,
+        "sound": "a heavy cinematic impact",
+        "level": "loud"
+      }
+    ],
+    "sections": [
+      {
+        "start": 0,
+        "end": 3.333,
+        "energy": 2,
+        "parts": {
+          "drums": "off"
+        },
+        "words": "title, plucks and pads, no drums yet"
+      },
+      {
+        "start": 3.333,
+        "end": 8,
+        "energy": 3,
+        "parts": {
+          "keys": "quiet"
+        },
+        "words": "steady groove under the voiceover"
+      },
+      {
+        "start": 8,
+        "end": 12,
+        "energy": 4,
+        "words": "full, driving, the number counts up"
+      },
+      {
+        "start": 12,
+        "end": 15,
+        "energy": 3,
+        "words": "logo, resolve and stop"
+      }
+    ],
+    "hits": [
+      {
+        "at": 12,
+        "strength": "hard"
+      }
+    ],
+    "voice": [
+      [
+        4.333,
+        8.333
+      ]
+    ]
+  }
+}

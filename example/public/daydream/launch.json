@@ -1,0 +1,268 @@
+{
+  "id": "sng_M6XOsT0zknVL9hg5jEBXCz",
+  "kind": "song",
+  "status": "done",
+  "duration": 15,
+  "seed": 932605184,
+  "wav_url": "https://gen.daydream.live/v1/songs/sng_M6XOsT0zknVL9hg5jEBXCz/1.wav",
+  "mp3_url": "https://gen.daydream.live/v1/songs/sng_M6XOsT0zknVL9hg5jEBXCz/1.mp3",
+  "sounds_url": "https://gen.daydream.live/v1/songs/sng_M6XOsT0zknVL9hg5jEBXCz/1/sounds.flac",
+  "stems": {
+    "drums": "https://gen.daydream.live/v1/songs/sng_M6XOsT0zknVL9hg5jEBXCz/1/drums.flac",
+    "bass": "https://gen.daydream.live/v1/songs/sng_M6XOsT0zknVL9hg5jEBXCz/1/bass.flac",
+    "guitar": "https://gen.daydream.live/v1/songs/sng_M6XOsT0zknVL9hg5jEBXCz/1/guitar.flac",
+    "keys": "https://gen.daydream.live/v1/songs/sng_M6XOsT0zknVL9hg5jEBXCz/1/keys.flac",
+    "other": "https://gen.daydream.live/v1/songs/sng_M6XOsT0zknVL9hg5jEBXCz/1/other.flac"
+  },
+  "sounds_missing": [],
+  "sounds": [
+    {
+      "sound": "a heavy cinematic impact",
+      "seconds": 2,
+      "wav_url": "https://gen.daydream.live/v1/songs/sng_B09LReAvp1E9U1AT1wldiP/1.wav"
+    },
+    {
+      "sound": "a deep whoosh",
+      "seconds": 2,
+      "wav_url": "https://gen.daydream.live/v1/songs/sng_4rOzG98gvV3ZYL554d1WLK/1.wav"
+    },
+    {
+      "sound": "a soft ui click",
+      "seconds": 2,
+      "wav_url": "https://gen.daydream.live/v1/songs/sng_lkVQjcIDZgpL3Z7ENwd4dX/1.wav"
+    },
+    {
+      "sound": "a fast mechanical counter ticking",
+      "seconds": 2,
+      "wav_url": "https://gen.daydream.live/v1/songs/sng_0K09J4zVWHnBnKrmvby13M/1.wav"
+    }
+  ],
+  "cue": {
+    "kind": "music",
+    "caption": "bright synth pop for a product launch, punchy kick, plucked synths, warm bass, confident and clean",
+    "purpose": "",
+    "bpm_low": 96,
+    "bpm_high": 104,
+    "key": null,
+    "sections": [
+      {
+        "start": 0,
+        "end": 3.34,
+        "energy": 2,
+        "parts": {
+          "drums": "off",
+          "bass": "on",
+          "guitar": "on",
+          "keys": "on",
+          "other": "on"
+        },
+        "words": "title, plucks and pads, no drums yet"
+      },
+      {
+        "start": 3.34,
+        "end": 8,
+        "energy": 3,
+        "parts": {
+          "drums": "on",
+          "bass": "on",
+          "guitar": "on",
+          "keys": "quiet",
+          "other": "on"
+        },
+        "words": "steady groove under the voiceover"
+      },
+      {
+        "start": 8,
+        "end": 12.078,
+        "energy": 4,
+        "parts": {
+          "drums": "on",
+          "bass": "on",
+          "guitar": "on",
+          "keys": "on",
+          "other": "on"
+        },
+        "words": "full, driving, the number counts up"
+      },
+      {
+        "start": 12.078,
+        "end": 15,
+        "energy": 3,
+        "parts": {
+          "drums": "on",
+          "bass": "on",
+          "guitar": "on",
+          "keys": "on",
+          "other": "on"
+        },
+        "words": "logo, resolve and stop"
+      }
+    ],
+    "hits": [
+      {
+        "at": 12,
+        "what": "",
+        "strength": "hard"
+      }
+    ],
+    "voice": [
+      [
+        4.333,
+        8.333
+      ]
+    ],
+    "accents": [
+      {
+        "at": 0.5,
+        "what": "",
+        "sound": "a heavy cinematic impact",
+        "shape": "hit",
+        "level": "normal"
+      },
+      {
+        "at": 3.667,
+        "what": "",
+        "sound": "a deep whoosh",
+        "shape": "swell",
+        "level": "normal"
+      },
+      {
+        "at": 4.333,
+        "what": "",
+        "sound": "a soft ui click",
+        "shape": "hit",
+        "level": "soft"
+      },
+      {
+        "at": 5.333,
+        "what": "",
+        "sound": "a soft ui click",
+        "shape": "hit",
+        "level": "soft"
+      },
+      {
+        "at": 6.333,
+        "what": "",
+        "sound": "a soft ui click",
+        "shape": "hit",
+        "level": "soft"
+      },
+      {
+        "at": 8.167,
+        "what": "",
+        "sound": "a deep whoosh",
+        "shape": "swell",
+        "level": "normal"
+      },
+      {
+        "at": 8.333,
+        "what": "",
+        "sound": "a fast mechanical counter ticking",
+        "shape": "hit",
+        "end": 10.333,
+        "level": "soft"
+      },
+      {
+        "at": 12,
+        "what": "",
+        "sound": "a heavy cinematic impact",
+        "shape": "hit",
+        "level": "loud"
+      }
+    ],
+    "ending": "button"
+  },
+  "request": {
+    "duration": 15,
+    "cue": {
+      "caption": "bright synth pop for a product launch, punchy kick, plucked synths, warm bass, confident and clean",
+      "ending": "button",
+      "accents": [
+        {
+          "at": 0.5,
+          "sound": "a heavy cinematic impact"
+        },
+        {
+          "at": 3.667,
+          "sound": "a deep whoosh",
+          "shape": "swell"
+        },
+        {
+          "at": 4.333,
+          "sound": "a soft UI click",
+          "level": "soft"
+        },
+        {
+          "at": 5.333,
+          "sound": "a soft UI click",
+          "level": "soft"
+        },
+        {
+          "at": 6.333,
+          "sound": "a soft UI click",
+          "level": "soft"
+        },
+        {
+          "at": 8.167,
+          "sound": "a deep whoosh",
+          "shape": "swell"
+        },
+        {
+          "at": 8.333,
+          "sound": "a fast mechanical counter ticking",
+          "end": 10.333,
+          "level": "soft"
+        },
+        {
+          "at": 12,
+          "sound": "a heavy cinematic impact",
+          "level": "loud"
+        }
+      ],
+      "sections": [
+        {
+          "start": 0,
+          "end": 3.333,
+          "energy": 2,
+          "parts": {
+            "drums": "off"
+          },
+          "words": "title, plucks and pads, no drums yet"
+        },
+        {
+          "start": 3.333,
+          "end": 8,
+          "energy": 3,
+          "parts": {
+            "keys": "quiet"
+          },
+          "words": "steady groove under the voiceover"
+        },
+        {
+          "start": 8,
+          "end": 12,
+          "energy": 4,
+          "words": "full, driving, the number counts up"
+        },
+        {
+          "start": 12,
+          "end": 15,
+          "energy": 3,
+          "words": "logo, resolve and stop"
+        }
+      ],
+      "hits": [
+        {
+          "at": 12,
+          "strength": "hard"
+        }
+      ],
+      "voice": [
+        [
+          4.333,
+          8.333
+        ]
+      ]
+    }
+  }
+}

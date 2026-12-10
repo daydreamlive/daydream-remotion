@@ -1,0 +1,15 @@
+{
+  "name": "daydream",
+  "description": "Daydream's plugins for Claude Code: music and sound for what you build.",
+  "owner": {
+    "name": "Daydream",
+    "url": "https://daydream.live"
+  },
+  "plugins": [
+    {
+      "name": "daydream-remotion",
+      "source": "./",
+      "description": "Score a Remotion video with Daydream's music API: music and sound effects on every cut, to the millisecond, in one WAV."
+    }
+  ]
+}

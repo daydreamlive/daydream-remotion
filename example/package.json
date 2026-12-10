@@ -1,0 +1,23 @@
+{
+  "name": "daydream-remotion-example",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A 15-second Remotion promo, scored with the daydream-remotion skill",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Launch out/launch.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
