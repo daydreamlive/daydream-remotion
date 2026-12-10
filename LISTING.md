@@ -16,14 +16,14 @@ marketplace name `daydream`):
 Check it before pushing: `claude plugin validate . --profile directory` (passes, 10 Dec 2026). To try it
 without installing: `claude --plugin-dir ./daydream-remotion`.
 
-## 2. Anthropic's plugin directory
+## 2. Anthropic's plugin directory: not eligible
 
-Submit at https://claude.ai/directory/manage. Needs a paid claude.ai plan (or Team/Enterprise with
-Owner or Directory permission) and the GitHub account connected on claude.ai. Anthropic reviews each version
-before it goes live; validation works while the repo is private, publishing needs it public. The listing icon
-is taken from `.claude-plugin/icon.png` the first time the plugin is saved in the portal and doesn't change
-after, so make sure it's the one we want before that first save. The `claude-plugins-official` marketplace
-doesn't take submissions.
+Anthropic's Software Directory Policy (section 4B, "Unsupported Use Cases") keeps software that generates audio,
+music models included, out of its directories unless Anthropic agrees in writing:
+https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy. So this plugin isn't
+submitted to claude.ai/directory/manage. It is distributed as its own marketplace (step 1) instead, which needs
+no listing: anyone can add a GitHub marketplace. A written exception would be a conversation with Anthropic, not
+a form.
 
 ## 3. Skill directories and Remotion's own channels
 
