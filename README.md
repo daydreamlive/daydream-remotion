@@ -26,19 +26,49 @@ music comes down under the voiceover and builds where the scenes do. Royalty-fre
 
 ## Install
 
-As a plugin, in Claude Code:
+This repo is its own plugin marketplace, so you add it first and then install the plugin from it. In a Claude
+Code session:
 
 ```
 /plugin marketplace add daydreamlive/daydream-remotion
 /plugin install daydream-remotion@daydream
 ```
 
-Or copy the skill folder by hand, for every project or for one:
+On Claude Code 2.1.275 or newer, one line does both:
+`/plugin install daydream-remotion --marketplace daydreamlive/daydream-remotion`. From a terminal instead of a
+session:
 
 ```bash
-git clone https://github.com/daydreamlive/daydream-remotion
-cp -R daydream-remotion/skills/daydream-remotion ~/.claude/skills/
+claude plugin marketplace add daydreamlive/daydream-remotion
+claude plugin install daydream-remotion@daydream
 ```
+
+Without the plugin system, copy the skill folder into your skills, for every project (`~/.claude/skills/`) or
+for one (`.claude/skills/` in that project). Claude Code picks it up without a restart:
+
+```bash
+git clone https://github.com/daydreamlive/daydream-remotion /tmp/daydream-remotion
+cp -R /tmp/daydream-remotion/skills/daydream-remotion ~/.claude/skills/
+```
+
+### For a team
+
+To offer it to everyone who works on a Remotion project, commit this to the project's `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "daydream": { "source": { "source": "github", "repo": "daydreamlive/daydream-remotion" } }
+  },
+  "enabledPlugins": { "daydream-remotion@daydream": true }
+}
+```
+
+Each person then trusts the folder when Claude Code asks, and installs it once:
+`claude plugin install daydream-remotion@daydream --scope project`.
+
+It isn't in Anthropic's plugin directory: that directory doesn't list software that makes audio. These are the
+ways to install it.
 
 Then give it a way to make sound, one of:
 

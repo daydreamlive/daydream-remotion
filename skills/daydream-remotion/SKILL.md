@@ -54,7 +54,22 @@ lay the second WAV in a `<Sequence from>` at that cut.
 
 ## 2. Decide how it sounds
 
-Ask the user what the music should be, unless they've said or the scenes make it obvious (a product launch,
+First, which way to make it. Unless the user has said, ask in one line and recommend one:
+
+| | Your cuts (a cue sheet) | Daydream watches it (video scoring) |
+|---|---|---|
+| Timing | each sound on the frame the code says, within a millisecond | timed to what happens on screen |
+| Sounds | you choose each one | made for what's seen |
+| Cost | 10 credits (10¢) | 30 credits, 35 for music and sound effects; an account's first video is free |
+| Length | up to 2 minutes | up to 1 minute |
+| Needs | nothing more | a render first |
+
+Recommend the cue sheet when the timeline is in the code (motion graphics, text, slides, product demos). Recommend
+video scoring when the action is in footage the code only plays (an `<OffthreadVideo>` or `<Video>` of a clip,
+a screen recording), or when the user wants it done without choosing sounds. For video scoring, go to
+"No cut list" in step 6. The rest of this step and steps 3 and 4 are for the cue sheet.
+
+Then ask the user what the music should be, unless they've said or the scenes make it obvious (a product launch,
 a data story, a game trailer). Offer a one-line proposal they can accept: genre, mood, two or three named
 instruments, tempo feel. Plain words work best ("warm synth pop with a punchy kick and bright plucks"), not a
 stack of genres or adjectives without instruments.
