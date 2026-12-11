@@ -1,7 +1,7 @@
 {
   "name": "daydream-remotion",
   "displayName": "Daydream for Remotion",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Score a Remotion video with Daydream's music API: music and sound effects on every cut, to the millisecond, in one WAV.",
   "author": { "name": "Daydream", "url": "https://daydream.live" },
   "homepage": "https://gen.daydream.live/docs#cue",
