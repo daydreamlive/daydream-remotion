@@ -97,8 +97,17 @@ In your Remotion project, ask Claude Code:
 - "Swap the click on the feature list for a camera shutter."
 - "Score `out/final.mp4`, music and sound effects." (for a video with no cut list in code)
 
-The skill shows you the cue sheet and what it costs before it sends anything. It saves the WAV to
-`public/daydream/<composition>.wav` and adds:
+It reads the timeline, looks at a still of each scene, and recommends one of two ways, whichever is more
+likely to sound right for your video:
+
+- **On your cuts**, for videos drawn by the code (titles, motion graphics, charts, UI). Each sound goes on
+  the exact frame, and you approve the list of sounds and the price (10¢) before anything is made.
+- **Daydream watches it**, for videos that are mostly footage, where the moments that need a sound happen
+  inside the clips. It renders the video, and Daydream makes music and sound effects for what it sees (35¢,
+  your first one free, up to 1 minute). You approve before it's sent, and watch the result before it goes
+  into your project.
+
+Either way it saves the WAV to `public/daydream/<composition>.wav` and adds:
 
 ```tsx
 <Audio src={staticFile('daydream/launch.wav')} />

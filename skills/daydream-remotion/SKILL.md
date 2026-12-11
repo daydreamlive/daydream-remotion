@@ -1,6 +1,6 @@
 ---
 name: daydream-remotion
-description: Add a soundtrack to a Remotion video with Daydream's music API. Reads the composition's fps, length and timeline (Sequence, Series, TransitionSeries, voiceover Audio), works out every cut to the millisecond, and sends one cue sheet that comes back as a single WAV, the music with each sound effect on its frame, laid under the composition from frame 0. Also re-scores after an edit, swaps a single sound, and scores a rendered video that has no cut list.
+description: Add a soundtrack to a Remotion video with Daydream's music API. Reads the composition's timeline (Sequence, Series, TransitionSeries, voiceover Audio) and looks at a still of each scene, then recommends the way most likely to sound right. Either it places music and a sound on each cut, within a millisecond of the frame, as one WAV laid under the composition from frame 0; or, for footage, Daydream watches the render and scores what it sees. The user approves the plan before anything is made. Also re-scores after an edit and swaps a single sound.
 when_to_use: The user wants music, a score, a soundtrack, sound effects, whooshes or hits for a Remotion project, or asks to re-score, retime or change a sound in one. Trigger phrases include "add music to my Remotion video", "score this composition", "soundtrack for my Remotion promo", "a whoosh on every transition", "the cuts changed, redo the music".
 argument-hint: "[composition id] [what the music should sound like]"
 allowed-tools: Bash(node "${CLAUDE_SKILL_DIR}/scripts/daydream.mjs" *)
@@ -48,28 +48,70 @@ Field names, limits and prices below are from https://gen.daydream.live/docs#cue
    the change at the transition's midpoint. Read constants and props through to numbers; don't guess.
 4. Check the total: the last scene's end should equal the composition's `durationInFrames`. If it doesn't,
    say so before going on.
+5. Look at each scene. The code says when things happen, not always what's on screen: a scene that plays
+   `staticFile('beach.mp4')` or shows `product.png` is only a file name until you see it. Render one still per
+   scene, at the frame where its main motion has settled (or its middle), and read the images:
+
+   ```
+   npx remotion still <composition-id> out/daydream-stills/f<frame>.png --frame=<frame> --scale=0.5
+   ```
+
+   It's free and takes a few seconds each (the first one may download a headless browser). For each scene,
+   note what's on screen and whether it's **drawn by the code** (text, shapes, charts, UI, a still image the
+   code moves) or **footage** (a video clip whose action happens inside it: people, sport, nature, gameplay,
+   a screen recording). Use what you see to choose sounds: a beach gets waves, not a generic whoosh.
 
 Limits that shape this: 2 to 120 seconds. Longer than 2 minutes: split into two sheets at a scene cut and
 lay the second WAV in a `<Sequence from>` at that cut.
 
 ## 2. Decide how it sounds
 
-First, which way to make it. Unless the user has said, ask in one line and recommend one:
+### Which way: steer to the one that will sound right
 
-| | Your cuts (a cue sheet) | Daydream watches it (video scoring) |
-|---|---|---|
-| Timing | each sound on the frame the code says, within a millisecond | timed to what happens on screen |
-| Sounds | you choose each one | made for what's seen |
-| Cost | 10 credits (10¢) | 30 credits, 35 for music and sound effects; an account's first video is free |
-| Length | up to 2 minutes | up to 1 minute |
-| Needs | nothing more | a render first |
+There are two ways to make it, and the right one depends on where the moments that need a sound are:
 
-Recommend the cue sheet when the timeline is in the code (motion graphics, text, slides, product demos). Recommend
-video scoring when the action is in footage the code only plays (an `<OffthreadVideo>` or `<Video>` of a clip,
-a screen recording), or when the user wants it done without choosing sounds. For video scoring, go to
-"No cut list" in step 6. The rest of this step and steps 3 and 4 are for the cue sheet.
+- **On your cuts** (a cue sheet). You place each sound on a frame the code names, within a millisecond, and the
+  user approves the list before anything is made. 10¢, up to 2 minutes. Best when the scenes are drawn by the
+  code: every moment worth a sound is a frame you can read, and the stills show what each scene is.
+- **Daydream watches it** (video scoring). The video is rendered and Daydream makes music and sound effects for
+  what it sees, timed to the picture. 35¢ for both (30¢ for one), an account's first video free, up to 1
+  minute. Best when the moments are inside footage: a kickflip at 7.2 s is nowhere in the code, so a cue sheet
+  can't place a sound on it.
 
-Then ask the user what the music should be, unless they've said or the scenes make it obvious (a product launch,
+Recommend by the result, not the price:
+
+| The video | Recommend |
+|---|---|
+| Drawn by the code: text, motion graphics, charts, UI, slides, product shots the code animates | On your cuts |
+| Mostly footage with action inside it (people, sport, nature, gameplay, screen recordings) | Daydream watches it |
+| Both: footage scenes between graphics | Where the moments that matter are. If the key moments are inside the footage, watching; if they're the cuts and titles, on your cuts |
+| Longer than 1 minute | On your cuts (watching takes up to a minute). Say why |
+| A voiceover throughout, and no strong case for watching | On your cuts: the sheet lowers the music under each line of the voiceover by design |
+
+If the user has already said which, do that. Otherwise ask exactly one question, the recommended way first,
+with the reason when you recommend watching. For a video drawn by the code:
+
+> **How should I make the sound?**
+> 1. **On your cuts (recommended).** I'll put each sound exactly where a scene changes or something lands,
+>    and you pick the sounds from a list I suggest. 10¢.
+> 2. **Let Daydream watch it.** I'll render the video and Daydream makes music and sounds for what it sees,
+>    timed to the picture. 35¢ (your first one is free), up to 1 minute.
+
+For a video that's mostly footage:
+
+> **How should I make the sound?** Your video is mostly footage, so the moments that need a sound happen
+> inside the clips, where your code can't tell me when.
+> 1. **Let Daydream watch it (recommended).** It makes music and sounds for what's on screen, timed to the
+>    picture. 35¢ (your first one is free), up to 1 minute.
+> 2. **On your cuts.** I'll put sounds where your scenes change, and you pick them. 10¢. Nothing for what
+>    happens inside the clips.
+
+Don't say "cue sheet" or "video scoring" to the user; those are the API's words. For watching, go to "Let
+Daydream watch it" in step 6. The rest of this step and steps 3 and 4 are for placing sounds on the cuts.
+
+### The music and the sounds
+
+Ask the user what the music should be, unless they've said or the scenes make it obvious (a product launch,
 a data story, a game trailer). Offer a one-line proposal they can accept: genre, mood, two or three named
 instruments, tempo feel. Plain words work best ("warm synth pop with a punchy kick and bright plucks"), not a
 stack of genres or adjectives without instruments.
@@ -139,13 +181,18 @@ node "$S" build daydream/<name>.timeline.json --out daydream/<name>.request.json
 
 Cost: 10 credits (10¢) with sounds, however many; 5 with none; twice that with `"variations": 2`.
 
+**Stop here for a yes.** Show the plan as the user will hear it: the music in one line, then each sound with its
+time and what's on screen then ("3.7 s, the wipe to the feature list: a deep whoosh"), and the price. Ask
+"Make it?" and send nothing until they say yes. If they change anything, edit the timeline, build again and
+show the new plan.
+
 If the user wants to hear the timing before spending anything, `node "$S" mock ...` writes
 `public/daydream/<name>.mock.wav`, silence with a click on every sound and a thump on every hit. Wire that in
 (step 5) and scrub the Remotion Studio: each click should land on its cut.
 
 ## 4. Send it
 
-Use whichever is available, in this order:
+Only after the user's yes in step 3. Use whichever is available, in this order:
 
 **The Daydream MCP server**, if its tools are connected (`create_song`, `get_song`; installed with
 `claude mcp add --transport http daydream https://gen.daydream.live/mcp`). It signs in with the user's
@@ -229,20 +276,30 @@ at 30 fps, and nudge by ear. To replace a sound that's already in the mix, take 
 the sheet again, then place the new one as above. For a sound you expect to keep changing, leave it out of the
 sheet from the start.
 
-**No cut list.** When the timing isn't in code (a single `<OffthreadVideo>` of edited footage, or a finished
-render), score the video itself: render first if needed, then
+**Let Daydream watch it.** For a video whose moments are inside footage (step 2), or a finished render with no
+code behind it. Daydream chooses the sounds, so the user approves twice: the job before, the result after.
 
-```
-node "$S" score out/video.mp4 --sound both --prompt "tense synth score, sparse"
-```
+1. **Before.** Ask once: "I'll render the video (about a minute), upload it, and Daydream makes music and sound
+   effects for what it sees. 35¢, or free if it's your first video. Anything it should sound like?" Offer a
+   one-line style from the stills ("tense synth, sparse") they can accept. Wait for a yes. Music only or sound
+   effects only is 30¢, if they'd rather.
+2. **Render and send.** Mute any existing music track first, so Daydream scores the picture and not the old
+   music; keep a voiceover. Then:
 
-`--sound` is `music`, `sound_effects` or `both`. The video is an MP4, MOV or WebM up to 1 minute and 200 MB; a
-local file is uploaded first. It costs 30 credits for music or sound effects, 35 for both, and an account's
-first video is free. It saves the WAV and prints `video_url`, the video with the sound on it. Lay the WAV at
-frame 0 as in step 5.
+   ```
+   npx remotion render <composition-id> out/<name>.mp4
+   node "$S" score out/<name>.mp4 --sound both --prompt "tense synth, sparse" --out public/daydream/<name>.wav
+   ```
+
+   `--sound` is `music`, `sound_effects` or `both`. The video is an MP4, MOV or WebM up to 1 minute and
+   200 MB; a local file is uploaded first (20 a day). It saves the WAV and prints `video_url`, the video with
+   its new sound on it.
+3. **After.** Give them `video_url` to watch before anything changes in the project, and ask which: keep it
+   (lay the WAV at frame 0 as in step 5), try again with other words (35¢ again), or put sounds on the cuts
+   instead. Change the composition only on "keep it".
 
 ## Talking to the user
 
 Say what the music does, in plain words: "the music comes down under the voiceover", "a whoosh peaks on each
-cut". Give costs in credits and cents. Don't call the music "AI"; it's Daydream's music API, and the songs
+cut". Give costs in credits and cents. No em dashes: use a colon, a comma or a new sentence. Don't call the music "AI"; it's Daydream's music API, and the songs
 are royalty-free for commercial videos.
