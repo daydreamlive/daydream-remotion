@@ -80,7 +80,7 @@ Then give it a way to make sound, one of:
 
   then `/mcp` in a session to sign in.
 
-- **An API key** from your [Daydream dashboard](https://app.daydream.live/dashboard/api-keys), in your
+- **An API key** from your [Daydream dashboard](https://labs.daydream.live/account/#api-keys), in your
   shell or your project's `.env` (keep it out of git):
 
   ```bash

@@ -262,7 +262,7 @@ function apiKey() {
     const m = fs.readFileSync(f, "utf8").match(/^\s*(?:export\s+)?DAYDREAM_API_KEY\s*=\s*["']?([^"'\s#]+)/m);
     if (m) return m[1];
   }
-  die("No DAYDREAM_API_KEY. Make one at https://app.daydream.live/dashboard/api-keys and run:\n  export DAYDREAM_API_KEY=...\nThe API draws on credits (1 credit = 1 cent, packs from $3 at https://daydream.live/pricing).\nOr connect the Daydream MCP server, which needs no key: claude mcp add --transport http daydream https://gen.daydream.live/mcp");
+  die("No DAYDREAM_API_KEY. Make one at https://labs.daydream.live/account/#api-keys and run:\n  export DAYDREAM_API_KEY=...\nThe API draws on credits (1 credit = 1 cent, packs from $3 at https://daydream.live/pricing).\nOr connect the Daydream MCP server, which needs no key: claude mcp add --transport http daydream https://gen.daydream.live/mcp");
 }
 
 async function api(method, route, body, attempt = 0) {
