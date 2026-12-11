@@ -212,7 +212,7 @@ It posts to `https://gen.daydream.live/v1/songs`, polls `GET /v1/songs/{id}` eve
 timeline's `out`, and writes `public/daydream/<name>.json` beside it: the song id, seed, links, the sheet as
 it was made (sections moved to the nearest bar line), `sounds` and `sounds_missing`.
 
-No key and no MCP server: tell the user how to get one (https://app.daydream.live/dashboard/api-keys; the API
+No key and no MCP server: tell the user how to get one (https://labs.daydream.live/account/#api-keys; the API
 draws on credits, 1 credit = 1¢, packs from $3) or to add the MCP server, and stop at the dry run.
 
 Errors worth knowing: 402 `pack_required` means the account has no credits yet (the message has a buy link);
